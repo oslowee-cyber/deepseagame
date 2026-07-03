@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-horror="0" data-phase="deep_night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deep Sea City — A profession-based AI RPG thriller set 12km beneath the Pacific Ocean. Unravel the mystery of Nereus City in 2287.">
+  <meta name="theme-color" content="#00d4ff">
+  <title>DEEP SEA CITY — Nereus, 2287</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PERSISTENT BACKGROUND
+══════════════════════════════════════════════════════════════════ -->
+<div class="ocean-bg" aria-hidden="true">
+  <canvas class="ocean-canvas" id="ocean-canvas" role="presentation"></canvas>
+</div>
+
+<div id="particle-container" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 1: SPLASH
+══════════════════════════════════════════════════════════════════ -->
+<main id="screen-splash" class="screen active" role="main" aria-label="Main Title Screen">
+
+  <!-- Decorative depth meter -->
+  <aside class="depth-meter" aria-hidden="true">
+    <div class="depth-label">DEPTH</div>
+    <div class="depth-bar-track">
+      <div class="depth-bar-fill" style="height:100%"></div>
+    </div>
+    <div class="depth-value">12.0km</div>
+  </aside>
+
+  <div class="splash-content" role="banner">
+    <p class="splash-depth-label">NEREUS STATION — PACIFIC FLOOR — DEPTH 12,000m</p>
+
+    <h1 class="splash-title" id="splash-title">DEEP SEA CITY</h1>
+    <p class="splash-title-sub">NEREUS — 2287</p>
+
+    <p class="splash-tagline">"The ocean remembers what humanity forgot."</p>
+
+    <div class="splash-divider" aria-hidden="true"></div>
+
+    <nav class="splash-btns" aria-label="Main menu">
+      <button id="btn-start" class="btn btn-primary" aria-label="Start new game">
+        <span>BEGIN DIVE</span>
+      </button>
+      <button id="btn-continue" class="btn" style="display:none" aria-label="Continue saved game">
+        <span>RESUME MISSION</span>
+      </button>
+    </nav>
+
+    <p class="splash-year">VERSION 1.0 &nbsp;·&nbsp; POPULATION: 35,000 &nbsp;·&nbsp; ALL SYSTEMS NOMINAL</p>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 2: INTRO / BRIEFING
+══════════════════════════════════════════════════════════════════ -->
+<section id="screen-intro" class="screen" aria-label="Mission Briefing">
+  <div class="intro-content glass-dark">
+    <p class="intro-header">// NEREUS CITY BRIEFING — CLASSIFIED — CLEARANCE LEVEL 1</p>
+
+    <div class="intro-text-block">
+      <p>
+        The year is <span class="highlight">2287</span>. The surface world has fractured.
+        Forty-three years ago, humanity descended — not in defeat, but in ambition.
+      </p>
+      <p>
+        <span class="highlight">Nereus City</span> was built 12 kilometers beneath the Pacific Ocean.
+        Population 35,000. A monument to human endurance and scientific will.
+      </p>
+      <p>
+        For two decades, Nereus has functioned perfectly. A city under glass, under titanium, under
+        an infinite weight of cold ocean. Until now.
+      </p>
+      <p>
+        Three days ago, a listening station beneath the city detected something.
+        A signal. Origin: <span class="highlight">below the ocean floor</span>.
+        Not from space. Not from Earth. Not identifiable.
+      </p>
+      <p>
+        At first — nothing happened. Then the <span class="highlight">dreams</span> began.
+      </p>
+    </div>
+
+    <div class="intro-stats" role="region" aria-label="City Statistics">
+      <div class="intro-stat">
+        <div class="intro-stat-value corruptible" data-original="35,000">35,000</div>
+        <div class="intro-stat-label">POPULATION</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-value corruptible" data-original="12.0km">12.0km</div>
+        <div class="intro-stat-label">DEPTH</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-value corruptible" data-original="2287">2287</div>
+        <div class="intro-stat-label">YEAR</div>
+      </div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:0.72rem;color:rgba(255,255,255,0.4);margin-bottom:var(--gap-xl);line-height:1.8;">
+      You have been assigned to Nereus City. Your expertise is critical to understanding what is happening.
+      <br>
+      <span style="color:var(--cyan);">Choose your role. Everything that follows depends on it.</span>
+    </p>
+
+    <button id="btn-proceed" class="btn btn-primary" aria-label="Proceed to profession selection">
+      <span>SELECT YOUR PROFESSION</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 3: PROFESSION SELECT
+══════════════════════════════════════════════════════════════════ -->
+<section id="screen-profession_select" class="screen" aria-label="Profession Selection">
+  <header class="prof-select-header">
+    <h2 class="prof-select-title">CHOOSE YOUR ROLE</h2>
+    <p class="prof-select-sub">Each profession sees a different truth. No single view is complete.</p>
+  </header>
+  <div id="profession-grid" role="list" aria-label="Available professions">
+    <!-- Built by JS -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 4: MAIN GAME
+══════════════════════════════════════════════════════════════════ -->
+<section id="screen-game" class="screen" aria-label="Main Game">
+
+  <!-- ── TOP HUD ─────────────────────────────────────────────── -->
+  <header id="hud-bar" role="banner" aria-label="Heads Up Display">
+
+    <div class="hud-left">
+      <div>
+        <div class="hud-logo">NEREUS CITY</div>
+        <div class="hud-logo-sub">PACIFIC FLOOR — 12,000m</div>
+      </div>
+      <div class="hud-profession-wrap">
+        <span id="hud-prof-icon" aria-hidden="true">⚙️</span>
+        <div class="hud-prof-text">
+          <span id="hud-profession" aria-label="Profession">Loading...</span>
+          <span class="hud-depth corruptible" data-original="DEPTH: 12,000m">DEPTH: 12,000m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-center" role="timer" aria-label="In-game time">
+      <div class="hud-phase-wrap">
+        <span id="hud-phase" aria-label="Current time phase">DEEP NIGHT</span>
+      </div>
+      <div class="hud-clock">
+        <div id="hud-time" aria-label="In-game time">06:00</div>
+        <div id="hud-date" aria-label="In-game date">MAR 2287</div>
+        <div class="hud-day-bar" aria-hidden="true">
+          <div id="hud-day-progress"></div>
+        </div>
+      </div>
+      <div id="hud-act" aria-label="Current story act">ACT 1</div>
+    </div>
+
+    <div class="hud-right">
+      <button id="btn-audio" class="hud-btn" onclick="toggleAudioHUD()" aria-label="Toggle Audio">🔊 MUTE</button>
+      <button id="btn-map" class="hud-btn" aria-label="Open city map">🗺 MAP</button>
+      <button class="hud-btn" onclick="GameEngine.showEventBanner('SYSTEM STATUS','All structural systems nominal. Signal analysis: ongoing.')" aria-label="View system status">⚡ STATUS</button>
+    </div>
+  </header>
+
+  <!-- ── LEFT PANEL ──────────────────────────────────────────── -->
+  <nav id="left-panel" aria-label="City District Navigation">
+    <div class="panel-header">CITY DISTRICTS</div>
+    <div id="district-nav" role="list" aria-label="Accessible districts">
+      <!-- Built by JS -->
+    </div>
+    <div class="current-location-wrap">
+      <div id="current-district-name">🏛️ Administration Dome</div>
+      <p id="current-district-desc">The political heart of Nereus. Something is being hidden here.</p>
+    </div>
+  </nav>
+
+  <!-- ── CENTER / MAIN AREA ──────────────────────────────────── -->
+  <main id="main-area" aria-label="Main Game Scene">
+    <div id="main-scene" data-district="formal" aria-live="polite">
+
+      <div class="scene-bg-overlay" aria-hidden="true"></div>
+      <div class="city-silhouette" aria-hidden="true"></div>
+
+      <!-- Action Log -->
+      <div id="action-log" role="log" aria-label="Action history" aria-live="polite">
+        <div class="log-entry fade-in">
+          <span class="log-time">06:00</span>
+          <span class="log-icon">🌊</span>
+          <span class="log-text">Arrived at Nereus City. Beginning assignment.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div id="ai-panel" class="ai-panel" role="region" aria-label="AI Assistant" aria-live="polite">
+      <p id="ai-panel-text" aria-atomic="true">NEREUS AI ASSISTANT — INITIALIZING...</p>
+    </div>
+  </main>
+
+  <!-- ── RIGHT PANEL ─────────────────────────────────────────── -->
+  <aside id="right-panel" aria-label="Contacts">
+    <div class="panel-header">SECTOR CONTACTS</div>
+    <div id="npc-panel" role="list" aria-label="Available NPCs">
+      <!-- Built by JS -->
+    </div>
+  </aside>
+
+  <!-- ── BOTTOM ABILITIES BAR ────────────────────────────────── -->
+  <footer id="bottom-bar" aria-label="Ability Actions">
+    <div id="abilities-bar" role="toolbar" aria-label="Profession abilities">
+      <!-- Built by JS -->
+    </div>
+  </footer>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 5: ENDING
+══════════════════════════════════════════════════════════════════ -->
+<section id="screen-ending" class="screen" aria-label="Game Ending">
+  <div class="ending-content" role="article">
+    <p id="ending-type" aria-label="Ending classification">CLASSIFIED</p>
+    <h2 id="ending-title" aria-label="Ending title">—</h2>
+    <div class="ending-divider" aria-hidden="true"></div>
+    <p id="ending-text" aria-label="Ending narrative"></p>
+    <div class="ending-actions">
+      <button id="btn-new-game" class="btn" aria-label="Start a new game">NEW DIVE</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     OVERLAYS (Always mounted, toggle with .active)
+══════════════════════════════════════════════════════════════════ -->
+
+<!-- Event Banner -->
+<div id="event-banner" role="alert" aria-live="assertive" aria-atomic="true">
+  <div id="event-banner-title"></div>
+  <div id="event-banner-text"></div>
+</div>
+
+<!-- Dialog Modal -->
+<div id="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="dialog-npc-name">
+  <div class="dialog-box glass-dark">
+    <div class="dialog-header">
+      <span id="dialog-npc-portrait" aria-hidden="true">👤</span>
+      <div class="dialog-npc-meta">
+        <div id="dialog-npc-name">Contact</div>
+        <div id="dialog-npc-role">Unknown</div>
+      </div>
+    </div>
+    <p id="dialog-text" aria-live="polite"></p>
+    <button id="dialog-close" aria-label="Close dialogue">[ DISMISS ]</button>
+  </div>
+</div>
+
+<!-- Final Choice Modal -->
+<div id="choice-modal" role="dialog" aria-modal="true" aria-labelledby="choice-heading">
+  <div class="choice-container">
+    <div class="choice-title">ACT IV — CHAPTER 3</div>
+    <h2 class="choice-heading" id="choice-heading">CHOICE OF HUMANITY</h2>
+    <p class="choice-subtitle">
+      You have seen what others could not. You know what lies beneath.
+      You know what is being offered. The decision that follows belongs to you alone —
+      and it will echo for centuries.
+    </p>
+    <div class="choice-grid" role="group" aria-label="Final choices">
+      <button class="ending-choice-btn" data-ending="resist"
+        data-desc="Destroy the signal source. Humanity remains human."
+        aria-label="RESIST: Destroy the signal source">
+        RESIST<br>
+        <small style="font-family:var(--font-mono);font-size:0.55rem;opacity:0.5;letter-spacing:0.05em;">
+          Destroy the signal
+        </small>
+      </button>
+      <button class="ending-choice-btn" data-ending="join"
+        data-desc="Accept the connection. Merge with the planetary consciousness."
+        aria-label="JOIN: Accept the connection">
+        JOIN<br>
+        <small style="font-family:var(--font-mono);font-size:0.55rem;opacity:0.5;letter-spacing:0.05em;">
+          Accept the invitation
+        </small>
+      </button>
+      <button class="ending-choice-btn" data-ending="control"
+        data-desc="Attempt to harness the signal. Become the intermediary."
+        aria-label="CONTROL: Harness the signal">
+        CONTROL<br>
+        <small style="font-family:var(--font-mono);font-size:0.55rem;opacity:0.5;letter-spacing:0.05em;">
+          Harness the signal
+        </small>
+      </button>
+      <button class="ending-choice-btn" data-ending="lie"
+        data-desc="Seal the discovery. Hide the truth. Buy time."
+        aria-label="LIE: Seal the discovery">
+        CONCEAL<br>
+        <small style="font-family:var(--font-mono);font-size:0.55rem;opacity:0.5;letter-spacing:0.05em;">
+          Hide the truth
+        </small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- City Map Overlay -->
+<div id="map-overlay" role="dialog" aria-modal="true" aria-label="Nereus City Map">
+  <div class="city-map" style="position:relative;z-index:2;">
+    <h2 class="map-title">NEREUS CITY — STRUCTURAL MAP</h2>
+    <div class="map-level" onclick="navigateAndClose('admin_dome')" aria-label="Level 1: Administration Dome">
+      <span class="map-level-num">LEVEL 1</span>
+      <span class="map-level-icon">🏛️</span>
+      <span class="map-level-name">Administration Dome</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('medical_sector')" aria-label="Level 2: Medical Sector">
+      <span class="map-level-num">LEVEL 2</span>
+      <span class="map-level-icon">🏥</span>
+      <span class="map-level-name">Medical Sector</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('research_labs')" aria-label="Level 3: Research Laboratories">
+      <span class="map-level-num">LEVEL 3</span>
+      <span class="map-level-icon">🔬</span>
+      <span class="map-level-name">Research Laboratories</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('residential')" aria-label="Level 4: Residential Sector">
+      <span class="map-level-num">LEVEL 4</span>
+      <span class="map-level-icon">🏠</span>
+      <span class="map-level-name">Residential Sector</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('industrial')" aria-label="Level 5: Industrial Zone">
+      <span class="map-level-num">LEVEL 5</span>
+      <span class="map-level-icon">⚙️</span>
+      <span class="map-level-name">Industrial Zone</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('deep_observatory')" aria-label="Level 6: Deep Observatory">
+      <span class="map-level-num">LEVEL 6</span>
+      <span class="map-level-icon">🔭</span>
+      <span class="map-level-name">Deep Observatory</span>
+    </div>
+    <div class="map-level" onclick="navigateAndClose('trench_facility')" aria-label="Level 7: Trench Access Facility">
+      <span class="map-level-num">LEVEL 7</span>
+      <span class="map-level-icon">🌊</span>
+      <span class="map-level-name">Trench Access Facility</span>
+    </div>
+    <div class="map-level locked" id="map-level-8" aria-label="Level 8: Restricted - Locked">
+      <span class="map-level-num">LEVEL 8</span>
+      <span class="map-level-icon">⛔</span>
+      <span class="map-level-name">RESTRICTED — CLEARANCE REQUIRED</span>
+    </div>
+    <div class="map-level locked" id="map-level-9" aria-label="Ancient City - Locked">
+      <span class="map-level-num">LEVEL 9</span>
+      <span class="map-level-icon">🏙️</span>
+      <span class="map-level-name">??? — UNMAPPED</span>
+    </div>
+    <button class="btn map-close" onclick="GameEngine.toggleMap()" aria-label="Close map">CLOSE MAP</button>
+  </div>
+</div>
+
+<!-- Notifications Container -->
+<div id="notifications" role="status" aria-live="polite" aria-label="Game notifications"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCRIPTS (Load Order Matters)
+══════════════════════════════════════════════════════════════════ -->
+<script src="js/sound.js"></script>
+<script src="js/time.js"></script>
+<script src="js/professions.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/story.js"></script>
+<script src="js/world.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+// Map navigation helper (inline for simplicity)
+function navigateAndClose(districtId) {
+  GameEngine.navigateToDistrict(districtId);
+  GameEngine.toggleMap();
+}
+
+function toggleAudioHUD() {
+  const isMuted = SoundSystem.toggleMute();
+  const btn = document.getElementById('btn-audio');
+  if (btn) {
+    btn.textContent = isMuted ? '🔇 MUTED' : '🔊 MUTE';
+  }
+}
+
+// Unlock map visuals when districts unlock
+window.addEventListener('districtUnlocked', (e) => {
+  const dist = e.detail;
+  if (dist.id === 'restricted') {
+    const el = document.getElementById('map-level-8');
+    if (el) el.classList.remove('locked');
+  }
+  if (dist.id === 'ancient_city') {
+    const el = document.getElementById('map-level-9');
+    if (el) {
+      el.classList.remove('locked');
+      el.querySelector('.map-level-name').textContent = 'The Ancient City';
+      el.setAttribute('onclick', "navigateAndClose('ancient_city')");
+    }
+  }
+});
+
+// Close map on background click
+document.getElementById('map-overlay')?.addEventListener('click', function(e) {
+  if (e.target === this) GameEngine.toggleMap();
+});
+
+// Close dialog on backdrop click
+document.getElementById('dialog-overlay')?.addEventListener('click', function(e) {
+  if (e.target === this) GameEngine.closeDialog();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Deep Sea City — Git Ignore
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# No build artifacts (this is a no-build project)
+node_modules/
+dist/
+build/
+
+# Local saves (optional — remove this line to sync saves)
+# localStorage is not synced to git anyway
